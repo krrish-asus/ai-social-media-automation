@@ -1,0 +1,187 @@
+{
+  "name": "AI Social Media Post Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a3975b91-2e7a-4436-a00f-ae23715efb45",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "Write an engaging LinkedIn post about cybersecurity awareness for students.\nAdd emojis and hashtags."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        144,
+        48
+      ],
+      "id": "21b3cc64-de16-4c1c-bf6e-89a999b1dbfc",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "QFToVIHusp8ot073",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1LgwpLNgAXsnt7izZ0bRuMlr1aQhOSNUQAWWxf4Q6MOY",
+          "mode": "list",
+          "cachedResultName": "AI Posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LgwpLNgAXsnt7izZ0bRuMlr1aQhOSNUQAWWxf4Q6MOY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LgwpLNgAXsnt7izZ0bRuMlr1aQhOSNUQAWWxf4Q6MOY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{$now}}",
+            "Topic": "Cybersecurity Awareness",
+            "Generated Post": "content → text"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Generated Post",
+              "displayName": "Generated Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        48
+      ],
+      "id": "09ebd134-40da-463c-ae55-bc1a11e906a2",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Ha2jbNfnnUIr4WOP",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "8564562519",
+        "text": "={{$json[\"Generated Post\"]}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        48
+      ],
+      "id": "9a948d8d-1ef5-43fa-b25b-17e63a81160f",
+      "name": "Send a text message",
+      "webhookId": "e9942bae-76f1-4b7d-89f8-ac6f95b97a94",
+      "credentials": {
+        "telegramApi": {
+          "id": "4RpnmIMzBADlptU1",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        []
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "90f444a1-16c4-4c2c-8051-a82b6983bac2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "268a2f7720d3888e0044d1c08de421fbf94ebc0fcf7f9d89181f7b93e01aa2a7"
+  },
+  "id": "4ZDAJKPhesD3yfNU",
+  "tags": []
+}
